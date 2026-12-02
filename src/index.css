@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --ink: 13 20 36;
+  --muted: 88 98 118;
+  --line: 217 221 230;
+  --accent: 13 27 54;          /* navy button */
+  --on-accent: 255 255 255;
+  --accent-text: 138 98 20;    /* deep gold for text/links */
+  --brass: 154 112 26;
+  --gold-a: 150 108 24;
+  --gold-b: 104 72 12;
+  --silver-a: 13 20 36;
+  --silver-b: 82 92 112;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 0 0 0;
+  --surface: 14 14 14;
+  --ink: 240 240 240;
+  --muted: 160 160 160;
+  --line: 40 40 40;
+  --accent: 212 172 86;        /* gold button */
+  --on-accent: 0 0 0;
+  --accent-text: 226 190 112;
+  --brass: 226 190 112;
+  --gold-a: 244 214 140;
+  --gold-b: 184 142 58;
+  --silver-a: 244 246 250;
+  --silver-b: 130 130 130;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent-text;
+  }
+  ::selection {
+    background: rgb(var(--accent) / .35);
+  }
+}
+
+@layer components {
+  .text-gold,
+  .text-silver {
+    @apply bg-clip-text text-transparent;
+    -webkit-background-clip: text;
+  }
+  .text-gold {
+    background-image: linear-gradient(to bottom, rgb(var(--gold-a)), rgb(var(--gold-b)));
+  }
+  .text-silver {
+    background-image: linear-gradient(to bottom, rgb(var(--silver-a)), rgb(var(--silver-b)));
+  }
+  /* Hero portrait: soft fade on the left and bottom edges (works in light + dark) */
+  .hero-photo-mask {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  @media (min-width: 1024px) {
+    .hero-photo-mask {
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 38%),
+        linear-gradient(to bottom, #000 78%, transparent 100%);
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 38%),
+        linear-gradient(to bottom, #000 78%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/90;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:border-ink/60;
+  }
+  .link-quiet {
+    @apply text-accent-text underline decoration-accent-text/40 underline-offset-4 transition-colors hover:decoration-accent-text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
